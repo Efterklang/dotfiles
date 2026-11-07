@@ -1,23 +1,19 @@
-local M = {}
+--- @since 26.8.15
 
-function M:setup(opts)
-	ya.notify {
-		title = "Deprecated fetcher",
-		content = "`mime-ext` has been deprecated in favor of `mime-ext.local` and `mime-ext.remote`, please use the new names instead in your `yazi.toml`.\n\nSee the README.md for more info: https://github.com/yazi-rs/plugins/tree/main/mime-ext.yazi#usage",
-		timeout = 15,
-		level = "warn",
-	}
-	return require(".local"):setup(opts)
+local function setup()
+	for i, f in pairs(rt.plugin.fetchers:match()) do
+		local _, name = pcall(function() return f.run.name end) -- TODO: remove
+		name = name or f.run
+
+		-- TODO: use `:update()` instead of `:remove()` and `:insert()`
+		if name == "mime.local" then
+			rt.plugin.fetchers:remove { id = f.id }
+			rt.plugin.fetchers:insert(i, { url = "local://*", run = "mime-ext.local", prio = "high", group = "mime" })
+		elseif name == "mime.remote" then
+			rt.plugin.fetchers:remove { id = f.id }
+			rt.plugin.fetchers:insert(i, { url = "remote://*", run = "mime-ext.remote", prio = "high", group = "mime" })
+		end
+	end
 end
 
-function M:fetch(job)
-	ya.notify {
-		title = "Deprecated fetcher",
-		content = "`mime-ext` has been deprecated in favor of `mime-ext.local` and `mime-ext.remote`, please use the new names instead in your `yazi.toml`.\n\nSee the README.md for more info: https://github.com/yazi-rs/plugins/tree/main/mime-ext.yazi#usage",
-		timeout = 15,
-		level = "warn",
-	}
-	return require(".local"):fetch(job)
-end
-
-return M
+return { setup = setup }
