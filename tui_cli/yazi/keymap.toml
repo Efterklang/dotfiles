@@ -175,7 +175,7 @@ keymap = [
   ], run = "link --relative", desc = "Symlink the relative path of files" },
   { on = [
     "d",
-  ], run = "remove", desc = "Move the files to the trash" },
+  ], run = "plugin finder-delete", desc = "Move to Trash like Finder (macOS); confirm, then delete what can't be trashed" },
   { on = [
     "D",
   ], run = "remove --permanently", desc = "Permanently delete the files" },
@@ -236,6 +236,10 @@ keymap = [
     "c",
     "n",
   ], run = "copy name_without_ext", desc = "Copy the name of the file without the extension" },
+  { on = [
+    "c",
+    "u",
+  ], run = "plugin copy-memory-url", desc = "Copy Memory image Markdown URL" },
 
   # Filter
   { on = [
@@ -414,6 +418,9 @@ keymap = [
     "<Down>",
   ], run = "arrow 1", desc = "Move cursor down" },
 
+  { on = [
+    "<Enter>",
+  ], run = "inspect", desc = "Inspect the task (view its log)" },
   { on = [
     "x",
   ], run = "cancel", desc = "Cancel the task" },

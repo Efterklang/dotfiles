@@ -24,11 +24,11 @@ ueberzug_scale = 1
 
 [opener]
 edit = [
-  { run = "$EDITOR %s", block = true, for = "unix" },
+  { run = "${EDITOR:-nvim} %s", block = true, for = "unix" },
   { run = "%EDITOR% %s", block = true, for = "windows" },
 ]
 code = [{ run = 'code %s', orphan = true, desc = "VSCode" }]
-extract = [{ run = 'unar %s', desc = "Extract here" }]
+extract = [{ run = 'ouch decompress %s', desc = "Extract here" }]
 open = [
   { run = 'xdg-open %s', desc = "Open", for = "linux" },
   { run = 'open %s', desc = "Open", for = "macos" },
@@ -47,7 +47,9 @@ reveal = [
   { run = 'explorer /select, %s', orphan = true, desc = "Reveal", for = "windows" },
   { run = '''exiftool %s; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
 ]
-upload = [{ run = 'rclone copy %s bit_s4:vluv-space', desc = "Upload File To Bitiful Bucket" }]
+upload = [
+  { run = 'rclone copy %s bit_s4:vluv-space', desc = "Upload File To Bitiful Bucket" },
+]
 
 [open]
 rules = [
@@ -175,7 +177,7 @@ prepend_previewers = [
   { mime = "{audio,video,image}/*", run = "mediainfo" },
   { mime = "application/subrip", run = "mediainfo" },
   { url = "*/", run = 'piper -- eza -TL=3 --color=always --icons=always --group-directories-first --no-quotes "$1"' }, # Preview directory tree with eza
-  { url = "*.{md,mdx}", run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"' },                                   # Preview markdown with glow
+  { url = "*.{md,mdx}", run = 'piper -- glow -w=$w -s=dark "$1"' },                                                    # Preview markdown with glow
 ]
 
 prepend_fetchers = [
