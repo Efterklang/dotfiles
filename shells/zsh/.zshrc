@@ -8,17 +8,19 @@ SAVEHIST=10000
 setopt appendhistory
 
 # Autocomplete
+zsh_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+[[ -d $zsh_cache ]] || mkdir -p "$zsh_cache"
 autoload -U compinit
 zmodload zsh/complist
-compinit -d $XDG_CACHE_HOME/zsh/compinit
+compinit -d "$zsh_cache/compinit"
 _comp_options+=(globdots)
 
 # Load aliases
-[ -f "$XDG_CONFIG_HOME/zsh/aliasrc" ] && source "$XDG_CONFIG_HOME/zsh/aliasrc"
+[ -f "$ZDOTDIR/aliasrc" ] && source "$ZDOTDIR/aliasrc"
 
 # Completion
 zstyle ':completion:*' menu select=2  # 至少2项时显示菜单
-zstyle ':completion::complete:*' cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
+zstyle ':completion::complete:*' cache-path "$zsh_cache/zcompcache"
 
 # IDE风格补全设置
 zstyle ':completion:*' use-cache on                  # 使用缓存加速补全

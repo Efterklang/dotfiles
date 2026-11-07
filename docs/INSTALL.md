@@ -79,7 +79,6 @@ Install the necessary packages, depending on your package manager
 | [VSCode](https://code.visualstudio.com/)                          | Code editor settings and snippets            |
 | [Yasb](https://github.com/denBot/yasb)                            | A highly customizable status bar for Windows |
 
-
 ### Additional Manual Installations
 
 **MacOS**
@@ -87,15 +86,6 @@ Install the necessary packages, depending on your package manager
 | Package    | Installation Command                                        |
 | ---------- | ----------------------------------------------------------- |
 | rclone[^1] | `sudo -v ; curl https://rclone.org/install.sh \| sudo bash` |
-
-
-## Set up your environment(Optional)
-
-Run `./bin/envs`, this will set-up `XDG_` and other environment variables.
-
-Some app settings may depend on these environment variables to locate configuration files.
-
-For example, setting `XDG_CONFIG_HOME` to `~/.config` will make applications look for their config files in `~/.config` instead of the default locations.
 
 ## Create symlinks
 

@@ -46,6 +46,7 @@
     ~/.config/yazi: tui_cli/yazi
     ~/.config/zellij: tui_cli/zellij
     ~/.config/zsh: shells/zsh
+    ~/.zshenv: shells/zsh/.zshenv
     ~/.config/zed/:
       glob: true
       path: ./application/zed/**
@@ -80,10 +81,17 @@
     # MacOS specific configurations
     ~/Library/Rime:
       glob: true
-      path: ./application/rime/**
+      path: ./application/rime/*.custom.yaml
       if: "[ `uname` = Darwin ]"
-    ~/Library/LaunchAgents/env.xdg.plist:
-      path: ./misc/env.xdg.plist
+    # No XDG_CONFIG_HOME is set on macOS, so these tools read macOS-native dirs
+    ~/Library/Application Support/nushell:
+      path: shells/nushell
+      if: "[ `uname` = Darwin ]"
+    ~/Library/Application Support/carapace:
+      path: tui_cli/carapace
+      if: "[ `uname` = Darwin ]"
+    ~/Library/Preferences/glow:
+      path: tui_cli/glow
       if: "[ `uname` = Darwin ]"
     ~/.config/borders:
       path: application/borders
